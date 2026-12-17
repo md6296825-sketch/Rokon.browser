@@ -8,7 +8,8 @@ jobs:
       - uses: actions/setup-java@v4
         with: { java-version: '17', distribution: 'temurin' }
       - run: |
-          mkdir -p p && unzip -q "kala-browser (1).zip" -d p && cd p
+          mkdir -p p && unzip -q "kala-browser (1).zip" -d p
+          cd p
           mkdir -p app/src/main
           [ -f app/google-services.json ] || [ -f app/src/main/google-services.json ] || echo '{"project_info":{"project_number":"0","firebase_url":"","project_id":"demo-project","storage_bucket":""},"client":[],"configuration_version":"1"}' > app/src/main/google-services.json
           python3 -c 'import glob, os, re, subprocess
@@ -28,4 +29,4 @@ jobs:
           '
           chmod +x gradlew && ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
-        with: { name: kala-browser-apk, path: p/app/build/outputs/apk/debug/app-debug.apk }
+        with: { name: Rokon-browser-apk, path: p/app/build/outputs/apk/debug/app-debug.apk }
